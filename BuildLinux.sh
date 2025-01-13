@@ -307,7 +307,7 @@ then
     if [[ $BUILD_MODE == "debug" ]]; then
         BUILD_ARGS="${BUILD_ARGS} -DCMAKE_BUILD_TYPE=Debug"
     elif [[ $BUILD_MODE == "release" ]]; then
-        if [[ -n "$BUILD_DEBUG" ]]
+        if [[ -n "$BUILD_DEBUG" ]]; then
             # add debug symbols (relwithdebinfo)
             BUILD_ARGS="${BUILD_ARGS} -g"
         fi
