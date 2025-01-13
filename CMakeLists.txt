@@ -257,6 +257,9 @@ if (CMAKE_SYSTEM_NAME STREQUAL "Linux")
     include_directories(${DBUS_INCLUDE_DIRS})
 endif()
 
+find_package(wxWidgets COMPONENTS webview REQUIRED)
+include(${wxWidgets_USE_FILE})
+
 if (CMAKE_COMPILER_IS_GNUCC OR CMAKE_COMPILER_IS_GNUXX)
     # Adding -fext-numeric-literals to enable GCC extensions on definitions of quad float literals, which are required by Boost.
     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fext-numeric-literals" )
