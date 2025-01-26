@@ -1599,7 +1599,6 @@ bool PrintObject::invalidate_state_by_config_options(
                 || opt_key == "seam_notch_outer"
                 || opt_key == "seam_travel_cost"
                 || opt_key == "seam_visibility"
-                || opt_key == "small_area_infill_flow_compensation"
                 || opt_key == "small_area_infill_flow_compensation_model"
                 || opt_key == "small_perimeter_speed"
                 || opt_key == "small_perimeter_min_length"
@@ -1647,6 +1646,12 @@ bool PrintObject::invalidate_state_by_config_options(
             invalidated = true;
         }
     }
+    // now that prepare infill do the infill for bridge (and adaptative frist step)
+    bool has_infill = false;
+    for (PrintObjectStep step : steps)
+        has_infill |= step == posInfill;
+    if (has_infill)
+        steps.emplace_back(posPrepareInfill);
 
     sort_remove_duplicates(steps);
     for (PrintObjectStep step : steps)
@@ -3963,7 +3968,7 @@ void PrintObject::bridge_over_infill()
                     } else {
 
 #ifdef DEBUG_BRIDGE_OVER_INFILL
-                        int r = rand();
+                        int r = safe_rand();
                         debug_draw(std::to_string(lidx) + "_" + std::to_string(cluster_idx) + "_" +
                                        std::to_string(job_idx) + "_" + "_anchors_" + std::to_string(r),
                                    to_lines(area_to_be_bridge), to_lines(boundary_plines), to_lines(anchors),

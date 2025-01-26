@@ -102,11 +102,11 @@ enum ConfigMenuIDs {
     ConfigMenuPreferences,
     ConfigMenuLanguage,
     ConfigMenuFlashFirmware,
+    ConfigMenuWifiConfigFile,
     ConfigMenuCnt,
-    ConfigMenuWifiConfigFile
-    // ConfigMenuModeSimple,
-    // ConfigMenuModeAdvanced,
-    // ConfigMenuModeExpert,
+    //ConfigMenuModeSimple,
+    //ConfigMenuModeAdvanced,
+    //ConfigMenuModeExpert,
 };
 
 class Tab;
@@ -134,19 +134,23 @@ private:
     bool m_is_recreating_gui{false};
     bool m_opengl_initialized{false};
 
-    wxColour m_color_label_modified;
-    wxColour m_color_label_sys;
-    wxColour m_color_label_default;
-    wxColour m_color_label_phony;
-    wxColour m_color_window_default;
-
-    wxColour m_color_highlight_label_default;
-    wxColour m_color_hovered_btn_label;
-    wxColour m_color_hovered_btn;
-    wxColour m_color_default_btn_label;
-    wxColour m_color_highlight_default;
-    wxColour m_color_selected_btn_bg;
-    bool m_force_colors_update{false};
+    wxColour        m_color_label_modified;
+    wxColour        m_color_label_sys;
+    wxColour        m_color_label_default;
+    wxColour        m_color_label_phony;
+    wxColour        m_color_dark_mode_label_modified;
+    wxColour        m_color_dark_mode_label_sys;
+    wxColour        m_color_dark_mode_label_default;
+    wxColour        m_color_dark_mode_label_phony;
+    wxColour        m_color_window_default;
+    wxColour        m_color_highlight_label_default;
+    wxColour        m_color_hovered_btn_label;
+    wxColour        m_color_hovered_btn;
+    wxColour        m_color_default_btn_label;
+    wxColour        m_color_highlight_default;
+    wxColour        m_color_selected_btn_bg;
+    bool            m_force_colors_update { false };
+    //std::vector<std::string>     m_mode_palette; //replaced by Slic3r::GUI::get_app_config()->tags()
 
     wxFont m_small_font;
     wxFont m_bold_font;
@@ -203,11 +207,11 @@ public:
     bool init_opengl();
 
     static unsigned get_colour_approx_luma(const wxColour &colour);
-    static bool dark_mode();
-    const wxColour get_label_default_clr_system();
-    const wxColour get_label_default_clr_modified();
-    const wxColour get_label_default_clr_default();
-    const wxColour get_label_default_clr_phony();
+    static bool     dark_mode();
+    const wxColour  get_label_default_clr_system(bool is_dark_mode);
+    const wxColour  get_label_default_clr_modified(bool is_dark_mode);
+    const wxColour  get_label_default_clr_default(bool is_dark_mode);
+    const wxColour  get_label_default_clr_phony(bool is_dark_mode);
     const std::vector<std::string> get_mode_default_palette();
     void init_ui_colours();
     void update_ui_colours_from_appconfig();
@@ -228,10 +232,10 @@ public:
     void set_label_clr_default(const wxColour &clr);
     void set_label_clr_phony(const wxColour &clr);
 
-    const wxColour &get_label_clr_modified() { return m_color_label_modified; }
-    const wxColour &get_label_clr_sys() { return m_color_label_sys; }
-    const wxColour &get_label_clr_default() { return m_color_label_default; }
-    const wxColour &get_label_clr_phony() { return m_color_label_phony; }
+    const wxColour &get_label_clr_modified();
+    const wxColour &get_label_clr_sys();
+    const wxColour &get_label_clr_default();
+    const wxColour &get_label_clr_phony();
     const wxColour &get_window_default_clr() { return m_color_window_default; }
 
     const std::string get_html_bg_color(wxWindow *html_parent);
@@ -243,12 +247,13 @@ public:
     void set_mode_palette(const std::vector<wxColour> &palette);
 #endif
 
-    const wxColour &get_label_highlight_clr() { return m_color_highlight_label_default; }
-    const wxColour &get_highlight_default_clr() { return m_color_highlight_default; }
-    const wxColour &get_color_hovered_btn_label() { return m_color_hovered_btn_label; }
-    const wxColour &get_color_hovered_btn() { return m_color_hovered_btn; }
-    const wxColour &get_color_selected_btn_bg() { return m_color_selected_btn_bg; }
-    void force_colors_update();
+    const wxColour& get_label_highlight_clr()   { return m_color_highlight_label_default; }
+    const wxColour& get_highlight_default_clr() { return m_color_highlight_default; }
+    const wxColour& get_color_hovered_btn_label() { return m_color_hovered_btn_label; }
+    const wxColour& get_color_default_btn_label() { return m_color_default_btn_label; }
+    const wxColour& get_color_hovered_btn() { return m_color_hovered_btn; }
+    const wxColour& get_color_selected_btn_bg() { return m_color_selected_btn_bg; }
+    void            force_colors_update();
 #ifdef _MSW_DARK_MODE
     void force_menu_update();
 #endif //_MSW_DARK_MODE
@@ -267,23 +272,23 @@ public:
     void set_auto_toolbar_icon_scale(float scale) const;
     void check_printer_presets();
 
-    void recreate_GUI(const wxString &message);
-    void system_info();
-    void keyboard_shortcuts();
-    void change_calibration_dialog(const wxDialog *have_to_destroy = nullptr, wxDialog *new_one = nullptr);
-    void html_dialog();
-    void bed_leveling_dialog();
-    void flow_ratio_dialog();
-    void flow_speed_dialog();
-    void filament_temperature_dialog();
-    void bridge_tuning_dialog();
-    void over_bridge_dialog();
-    void calibration_cube_dialog();
-    void calibration_retraction_dialog();
-    void calibration_pressureadv_dialog();
-    void freecad_script_dialog();
-    void tiled_canvas_dialog();
-    void show_printer_webview_tab();
+    void            recreate_GUI(const wxString& message);
+    void            system_info();
+    void            keyboard_shortcuts();
+    void            change_calibration_dialog(const wxDialog* have_to_destroy = nullptr, wxDialog* new_one = nullptr);
+    void            html_dialog();
+    void            bed_leveling_dialog();
+    void            flow_ratio_dialog();
+    void            flow_speed_dialog();
+    void            filament_temperature_dialog();
+    void            bridge_tuning_dialog();
+    void            over_bridge_dialog();
+    void            calibration_cube_dialog();
+	void            calibration_retraction_dialog();
+    void            calibration_pressureadv_dialog();
+    void            freecad_script_dialog();
+    void            tiled_canvas_dialog();
+    void            show_printer_webview_tab();
 
     // Webview
     bool m_adding_script_handler{false};
@@ -369,7 +374,9 @@ public:
     GUI_InitParams *init_params{nullptr};
 
     std::unique_ptr<AppConfig> app_config;
+
     std::unique_ptr<PresetBundle> preset_bundle;
+
     std::unique_ptr<PresetUpdater> preset_updater;
     MainFrame *mainframe{nullptr};
     Plater *plater_{nullptr};
@@ -377,7 +384,8 @@ public:
     std::mutex not_modal_dialog_mutex;
     wxDialog *not_modal_dialog = nullptr;
 
-    PresetUpdater *get_preset_updater() { return preset_updater.get(); }
+	PresetUpdater*  get_preset_updater() { return preset_updater.get(); }
+    PrinterTechnology get_current_printer_technology() const;
 
     wxBookCtrlBase *tab_panel() const;
     int extruders_cnt() const;

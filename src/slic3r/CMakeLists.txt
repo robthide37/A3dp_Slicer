@@ -53,54 +53,7 @@ set(SLIC3R_GUI_SOURCES
     GUI/CalibrationFlowSpeedDialog.hpp
     GUI/A3DPWebView.cpp
     GUI/A3DPWebView.hpp
-
-    GUI/Widgets/Button.cpp
-    GUI/Widgets/Button.hpp
-    GUI/Widgets/CheckBox.cpp
-    GUI/Widgets/CheckBox.hpp
-
-    GUI/Widgets/ProgressDialog.hpp
-    GUI/Widgets/ProgressDialog.cpp
-    GUI/Widgets/RoundedRectangle.hpp
-    GUI/Widgets/RoundedRectangle.cpp
-    GUI/Widgets/ComboBox.cpp
-    GUI/Widgets/ComboBox.hpp
-
-    GUI/Widgets/DropDown.cpp
-    GUI/Widgets/DropDown.hpp
-    GUI/Widgets/PopupWindow.cpp
-    GUI/Widgets/PopupWindow.hpp
-    GUI/Widgets/Label.cpp
-    GUI/Widgets/Label.hpp
-    GUI/Widgets/Scrollbar.cpp
-    GUI/Widgets/Scrollbar.hpp
-    GUI/Widgets/ScrolledWindow.cpp
-    GUI/Widgets/ScrolledWindow.hpp
-    GUI/Widgets/StaticBox.cpp
-    GUI/Widgets/StaticBox.hpp
-    GUI/Widgets/SwitchButton.cpp
-    GUI/Widgets/SwitchButton.hpp
-    GUI/Widgets/SpinInput.cpp
-    GUI/Widgets/SpinInput.hpp
-
-    GUI/Widgets/StateColor.cpp
-    GUI/Widgets/StateColor.hpp
-    GUI/Widgets/StateHandler.cpp
-    GUI/Widgets/StateHandler.hpp
-    GUI/Widgets/TabCtrl.cpp
-    GUI/Widgets/TabCtrl.hpp
-    GUI/Widgets/TextInput.cpp
-    GUI/Widgets/TextInput.hpp
-
-    GUI/Widgets/Scrollbar.cpp
-    GUI/Widgets/Scrollbar.hpp
-    GUI/Widgets/ScrolledWindow.cpp
-    GUI/Widgets/ScrolledWindow.hpp
-
-    GUI/Widgets/ProgressBar.cpp
-    GUI/Widgets/ProgressBar.hpp
-    GUI/Widgets/ErrorMsgStaticText.cpp
-    GUI/Widgets/ErrorMsgStaticText.hpp
+    
     GUI/CalibrationOverBridgeDialog.cpp
     GUI/CalibrationOverBridgeDialog.hpp
     GUI/CalibrationTempDialog.cpp
@@ -212,6 +165,8 @@ set(SLIC3R_GUI_SOURCES
     GUI/EditGCodeDialog.cpp
     GUI/SavePresetDialog.hpp
     GUI/SavePresetDialog.cpp
+    GUI/BulkExportDialog.hpp
+    GUI/BulkExportDialog.cpp
     GUI/PhysicalPrinterDialog.hpp
     GUI/PhysicalPrinterDialog.cpp
     GUI/GUI_Factories.cpp
@@ -361,6 +316,8 @@ set(SLIC3R_GUI_SOURCES
     GUI/Widgets/ComboBox.hpp
     GUI/Widgets/DropDown.cpp
     GUI/Widgets/DropDown.hpp
+    GUI/Widgets/GraphBitmapButton.cpp
+    GUI/Widgets/GraphBitmapButton.hpp
     GUI/Widgets/StateColor.cpp
     GUI/Widgets/StateColor.hpp
     GUI/Widgets/StateHandler.cpp
