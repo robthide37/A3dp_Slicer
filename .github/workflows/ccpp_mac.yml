@@ -26,6 +26,10 @@ jobs:
         make
         sudo make install
         automake --version
+    - name: Install TBB
+      run: brew install tbb
+     - name: Set TBBROOT environment variable
+        run: echo "TBBROOT=$(brew --prefix tbb)" >> $GITHUB_
     - name: dep cache
       id: cache-action
       uses: actions/cache@v3
