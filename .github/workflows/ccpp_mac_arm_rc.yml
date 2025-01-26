@@ -3,7 +3,7 @@ name: C/C++ Release candidate arm macos
 on:
   push:
     branches:
-      - rc
+      - A3dp-main
       - multiple-beds-prusa
 jobs:
   build_dep:

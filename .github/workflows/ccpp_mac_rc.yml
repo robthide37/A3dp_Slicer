@@ -4,8 +4,7 @@ on:
   push:
     branches:
       - multiple-beds-prusa
-      - test-yaml-fix
-jobs:
+      - A3dp-main
   build_dep:
     runs-on: macos-latest
 
