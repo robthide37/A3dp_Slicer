@@ -5,7 +5,8 @@ on:
     branches:
       - multiple-beds-prusa
       - A3dp-main
- jobs:
+      
+jobs:
   build_dep:
     runs-on: macos-13
 
