@@ -5,17 +5,14 @@ on:
     branches:
       - multiple-beds-prusa
       - A3dp-main
+ jobs:
   build_dep:
-    runs-on: macos-latest
+    runs-on: macos-13
 
     steps:
     - uses: actions/checkout@v3
     - name: mkdir in deps
       run: mkdir deps/build
-    - name: Install Autoconf
-      run: |
-        brew update
-        brew install autoconf
     - name: update automake for mpfr
       run: |
         curl -O -L http://ftpmirror.gnu.org/automake/automake-1.16.5.tar.gz
@@ -36,11 +33,22 @@ on:
       run: ./BuildMacOS.sh -d
 
   build:
-    runs-on: macos-latest
+    runs-on: macos-13
     needs: build_dep
 
     steps:
     - uses: actions/checkout@v3
+    - name: check autoconf version
+      run: autoconf --version
+    - name: update automake for mpfr
+      run: |
+        curl -O -L http://ftpmirror.gnu.org/automake/automake-1.16.5.tar.gz
+        tar -xzf automake-1.16.5.tar.gz
+        cd automake-*
+        ./configure
+        make
+        sudo make install
+        automake --version
     - name: dep cache
       id: cache-action
       uses: actions/cache@v3
@@ -48,19 +56,14 @@ on:
         key: macos_intel_2.7
         path: deps/build/destdir
     - name: build slicer
-      run: ./BuildMacOS.sh -si
-    - name: Upload dmg
+      run: ./BuildMacOS.sh -siv
+    - name: Upload artifact
       uses: actions/upload-artifact@v4
       with:
-        name: rc_${{ github.event.repository.name }}-macOS.dmg
-        path: build/${{ github.event.repository.name }}-macOS-intel.dmg
-    - name: Upload tar
-      uses: actions/upload-artifact@v4
-      with:
-        name: rc_${{ github.event.repository.name }}-macOS.tgz
+        name: A3dp-main_${{ github.event.repository.name }}-macOS-intel.tgz
         path: build/${{ github.event.repository.name }}-macOS-intel.tgz
-    - name: Upload app
+    - name: Upload artifact
       uses: actions/upload-artifact@v4
       with:
-        name: rc_${{ github.event.repository.name }}-macOS.app
-        path: build/pack/${{ github.event.repository.name }}/${{ github.event.repository.name }}.app
+        name: A3dp-main_${{ github.event.repository.name }}-macOS-intel.dmg
+        path: build/${{ github.event.repository.name }}-macOS-intel.dmg
