@@ -2914,7 +2914,7 @@ public:
     virtual ConfigOption*           optptr(const t_config_option_key &opt_key, bool create = false) = 0;
     // Collect names of all configuration values maintained by this configuration store.
     virtual t_config_option_keys    keys() const = 0;
-
+    void handle_legacy();
 protected:
     //// Verify whether the opt_key has not been obsoleted or renamed.
     //// Both opt_key and value may be modified by handle_legacy().
